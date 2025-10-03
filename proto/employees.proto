@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package employees;
+
+option go_package = "employees/proto;proto";
+
+message Employee{
+    int32 ID = 1;
+    string empName = 2;
+    string position = 3;
+}
+
+message EmpCreateRequest{
+    int32 ID = 1;
+    string empName = 2;
+    string position = 3;
+}
+
+message EmpCreateResponse{
+    Employee employee = 1;  
+}
+
+message EmpReadRequest{
+    int32 ID = 1;
+}
+
+message EmpReadResponse{
+    Employee employee = 1;  
+}
+
+message EmpUpdateRequest{
+    int32 ID = 1;
+    string empName = 2;
+    string position = 3;
+}
+
+message EmpUpdateResponse{
+    Employee employee = 1;  
+}
+
+message EmpDeleteRequest{
+    int32 ID = 1;
+}
+
+message EmpDeleteResponse{
+    Employee employee = 1;  
+}
+
+service Employees{
+    rpc Create (EmpCreateRequest) returns (EmpCreateResponse);
+    rpc Read (EmpReadRequest) returns (EmpReadResponse);
+    rpc Update (EmpUpdateRequest) returns (EmpUpdateResponse);
+    rpc Delete (EmpDeleteRequest) returns (EmpDeleteResponse);
+}
