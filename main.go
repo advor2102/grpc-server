@@ -50,7 +50,6 @@ func (s *server) Create(ctx context.Context, req *pb.EmpCreateRequest) (*pb.EmpC
 	}
 
 	s.employees[id] = employee
-	s.counter++
 	log.Printf("Employee created successfully : %s", employee)
 	return &pb.EmpCreateResponse{Employee: employee}, nil
 }
