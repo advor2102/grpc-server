@@ -7,12 +7,11 @@
 package proto
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -84,9 +83,8 @@ func (x *Employee) GetPosition() string {
 
 type EmpCreateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ID            int32                  `protobuf:"varint,1,opt,name=ID,proto3" json:"ID,omitempty"`
-	EmpName       string                 `protobuf:"bytes,2,opt,name=empName,proto3" json:"empName,omitempty"`
-	Position      string                 `protobuf:"bytes,3,opt,name=position,proto3" json:"position,omitempty"`
+	EmpName       string                 `protobuf:"bytes,1,opt,name=empName,proto3" json:"empName,omitempty"`
+	Position      string                 `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -119,13 +117,6 @@ func (x *EmpCreateRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use EmpCreateRequest.ProtoReflect.Descriptor instead.
 func (*EmpCreateRequest) Descriptor() ([]byte, []int) {
 	return file_proto_employees_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *EmpCreateRequest) GetID() int32 {
-	if x != nil {
-		return x.ID
-	}
-	return 0
 }
 
 func (x *EmpCreateRequest) GetEmpName() string {
@@ -474,11 +465,10 @@ const file_proto_employees_proto_rawDesc = "" +
 	"\bEmployee\x12\x0e\n" +
 	"\x02ID\x18\x01 \x01(\x05R\x02ID\x12\x18\n" +
 	"\aempName\x18\x02 \x01(\tR\aempName\x12\x1a\n" +
-	"\bposition\x18\x03 \x01(\tR\bposition\"X\n" +
-	"\x10EmpCreateRequest\x12\x0e\n" +
-	"\x02ID\x18\x01 \x01(\x05R\x02ID\x12\x18\n" +
-	"\aempName\x18\x02 \x01(\tR\aempName\x12\x1a\n" +
-	"\bposition\x18\x03 \x01(\tR\bposition\"D\n" +
+	"\bposition\x18\x03 \x01(\tR\bposition\"H\n" +
+	"\x10EmpCreateRequest\x12\x18\n" +
+	"\aempName\x18\x01 \x01(\tR\aempName\x12\x1a\n" +
+	"\bposition\x18\x02 \x01(\tR\bposition\"D\n" +
 	"\x11EmpCreateResponse\x12/\n" +
 	"\bemployee\x18\x01 \x01(\v2\x13.employees.EmployeeR\bemployee\" \n" +
 	"\x0eEmpReadRequest\x12\x0e\n" +

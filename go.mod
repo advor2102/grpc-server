@@ -1,4 +1,4 @@
-module main.go
+module github.com/advor2102/grpc-server
 
 go 1.24.5
 

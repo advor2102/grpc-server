@@ -11,9 +11,8 @@ message Employee{
 }
 
 message EmpCreateRequest{
-    int32 ID = 1;
-    string empName = 2;
-    string position = 3;
+    string empName = 1;
+    string position = 2;
 }
 
 message EmpCreateResponse{
